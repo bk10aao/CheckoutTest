@@ -4,13 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.checkout.payment.gateway.model.PostPaymentRequest;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class PaymentRequestValidatorTest {
 
@@ -61,7 +61,7 @@ public class PaymentRequestValidatorTest {
   }
 
   @Test
-  public void givenCardNumberWitLetter_returnsCardNumberError() {
+  public void givenCardNumberWithLetter_returnsCardNumberError() {
     PostPaymentRequest request = validRequest();
     request.setCardNumber("123456789a0123");
     List<String> errors = requestValidator.validate(request);
@@ -122,7 +122,8 @@ public class PaymentRequestValidatorTest {
     request.setExpiryYear(3000);
     List<String> errors = requestValidator.validate(request);
     assertEquals(1, errors.size());
-    assertEquals(List.of("expiry_year: must not be in the past or more than 20 years ahead"), errors);
+    assertEquals(List.of("expiry_year: must not be in the past or more than 20 years ahead"),
+                  errors);
   }
 
   @Test
