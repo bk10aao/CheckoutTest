@@ -1,6 +1,5 @@
 package com.checkout.payment.gateway.controller;
 
-
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -22,6 +21,7 @@ class PaymentGatewayControllerTest {
 
   @Autowired
   private MockMvc mvc;
+
   @Autowired
   PaymentsRepository paymentsRepository;
 
