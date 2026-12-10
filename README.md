@@ -10,9 +10,11 @@
     - `10.5` -> `1050`
     - `10.504` -> `1050`
     - `10.505` -> `1051`
-    - `19.999` -> `2000`.
-  - Amounts that are zero, negative, round to zero (for example `0.004`) or exceed
-    `Integer.MAX_VALUE` are rejected.
+    - `19.999` -> `2000`
+  - `10` and `10.0` are different amounts: `10` is 10 minor units, but `10.0` has a decimal
+    point, so it is read as major units and becomes `1000`.
+  - Amounts that are zero, negative, round to zero at two decimal places (for example `0.004`) 
+    or exceed `Integer.MAX_VALUE` are rejected.
 - **Expiry:** a card is valid until the end of its expiry month, so the current month and year
   are accepted. A year in the past, or more than 20 years ahead, is rejected.
 - **CVV:** 3-4 ASCII digits, kept as a `String` to allow for leading zeros.

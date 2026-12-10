@@ -34,7 +34,7 @@ public class CommonExceptionHandler {
 
   @ExceptionHandler(PaymentRejectedException.class)
   public ResponseEntity<RejectedPaymentResponse> handleRejected(final PaymentRejectedException ex) {
-    LOG.error("Exception happened processing payment", ex);
+    LOG.error("Exception happened validating payment", ex);
     return new ResponseEntity<>(new RejectedPaymentResponse(ex.getErrors()),
         HttpStatus.BAD_REQUEST);
   }
