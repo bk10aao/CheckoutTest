@@ -24,7 +24,6 @@ public class CommonExceptionHandler {
   public ResponseEntity<ErrorResponse> handleException(final EventProcessingException ex) {
     LOG.error("Exception happened", ex);
     return new ResponseEntity<>(new ErrorResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
-
   }
 
   @ExceptionHandler(PaymentNotFoundException.class)
