@@ -1,6 +1,7 @@
 package com.checkout.payment.gateway.exception;
 
 import com.checkout.payment.gateway.model.ErrorResponse;
+import com.checkout.payment.gateway.model.RejectedPaymentResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -18,5 +19,12 @@ public class CommonExceptionHandler {
     LOG.error("Exception happened", ex);
     return new ResponseEntity<>(new ErrorResponse("Page not found"),
         HttpStatus.NOT_FOUND);
+  }
+
+  @ExceptionHandler(PaymentRejectedException.class)
+  public ResponseEntity<RejectedPaymentResponse> handleRejected(PaymentRejectedException ex) {
+    LOG.error("Exception happened", ex);
+    return new ResponseEntity<>(new RejectedPaymentResponse(ex.getErrors()),
+        HttpStatus.BAD_REQUEST);
   }
 }
