@@ -1,7 +1,8 @@
 package com.checkout.payment.gateway.exception;
 
 public class EventProcessingException extends RuntimeException {
-  public EventProcessingException(String message) {
+
+  public EventProcessingException(final String message) {
     super(message);
   }
 }

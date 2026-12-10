@@ -12,8 +12,8 @@ public class BankPaymentRequest {
   private final int amount;
   private final String cvv;
 
-  public BankPaymentRequest(String cardNumber, String expiryDate, String currency, int amount,
-      String cvv) {
+  public BankPaymentRequest(final String cardNumber, final String expiryDate, final String currency,
+                            final int amount, final String cvv) {
     this.cardNumber = cardNumber;
     this.expiryDate = expiryDate;
     this.currency = currency;

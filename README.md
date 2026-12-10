@@ -18,6 +18,14 @@
 - **CVV:** 3-4 ASCII digits, kept as a `String` to allow for leading zeros.
 - **Validation** reports every problem found, not just the first. Messages name the field and
   never include the submitted value.
+- Changed HashMap in `PaymentsRepository` to `ConcurrentHashMap` to allow concurrent requests to
+  safely add and read payments.
+- `processPayment` implemented, returning the full `PostPaymentResponse`.
+- `PaymentGatewayController`: added `POST /Payment`.
+- `PaymentNotFoundException`: added ability to return exception when getting invalid paymentId, 
+  updated test provided with the project `whenPaymentWithIdDoesNotExistThen404IsReturned` to reflect
+  this.
+- added `bank.url=http://localhost:8080/payments` to `application.properties` 
 
 ## Changes to the starter code
 

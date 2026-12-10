@@ -40,18 +40,26 @@ class PaymentGatewayControllerTest {
 
     mvc.perform(MockMvcRequestBuilders.get("/payment/" + payment.getId()))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.status").value(payment.getStatus().getName()))
-        .andExpect(jsonPath("$.cardNumberLastFour").value(payment.getCardNumberLastFour()))
-        .andExpect(jsonPath("$.expiryMonth").value(payment.getExpiryMonth()))
-        .andExpect(jsonPath("$.expiryYear").value(payment.getExpiryYear()))
-        .andExpect(jsonPath("$.currency").value(payment.getCurrency()))
-        .andExpect(jsonPath("$.amount").value(payment.getAmount()));
+        .andExpect(jsonPath("$.status")
+            .value(payment.getStatus().getName()))
+        .andExpect(jsonPath("$.cardNumberLastFour")
+            .value(payment.getCardNumberLastFour()))
+        .andExpect(jsonPath("$.expiryMonth")
+            .value(payment.getExpiryMonth()))
+        .andExpect(jsonPath("$.expiryYear")
+            .value(payment.getExpiryYear()))
+        .andExpect(jsonPath("$.currency")
+            .value(payment.getCurrency()))
+        .andExpect(jsonPath("$.amount")
+            .value(payment.getAmount()));
   }
 
   @Test
   void whenPaymentWithIdDoesNotExistThen404IsReturned() throws Exception {
-    mvc.perform(MockMvcRequestBuilders.get("/payment/" + UUID.randomUUID()))
+    UUID id = UUID.randomUUID();
+    mvc.perform(MockMvcRequestBuilders.get("/payment/" + id))
         .andExpect(status().isNotFound())
-        .andExpect(jsonPath("$.message").value("Page not found"));
+        .andExpect(jsonPath("$.message")
+            .value("Payment id not found for: " + id));
   }
 }

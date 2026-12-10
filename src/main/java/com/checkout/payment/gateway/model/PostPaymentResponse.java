@@ -16,7 +16,7 @@ public class PostPaymentResponse {
     return id;
   }
 
-  public void setId(UUID id) {
+  public void setId(final UUID id) {
     this.id = id;
   }
 
@@ -24,7 +24,7 @@ public class PostPaymentResponse {
     return status;
   }
 
-  public void setStatus(PaymentStatus status) {
+  public void setStatus(final PaymentStatus status) {
     this.status = status;
   }
 
@@ -32,7 +32,7 @@ public class PostPaymentResponse {
     return cardNumberLastFour;
   }
 
-  public void setCardNumberLastFour(String cardNumberLastFour) {
+  public void setCardNumberLastFour(final String cardNumberLastFour) {
     this.cardNumberLastFour = cardNumberLastFour;
   }
 
@@ -40,7 +40,7 @@ public class PostPaymentResponse {
     return expiryMonth;
   }
 
-  public void setExpiryMonth(int expiryMonth) {
+  public void setExpiryMonth(final int expiryMonth) {
     this.expiryMonth = expiryMonth;
   }
 
@@ -48,7 +48,7 @@ public class PostPaymentResponse {
     return expiryYear;
   }
 
-  public void setExpiryYear(int expiryYear) {
+  public void setExpiryYear(final int expiryYear) {
     this.expiryYear = expiryYear;
   }
 
@@ -56,7 +56,7 @@ public class PostPaymentResponse {
     return currency;
   }
 
-  public void setCurrency(String currency) {
+  public void setCurrency(final String currency) {
     this.currency = currency;
   }
 
@@ -64,7 +64,7 @@ public class PostPaymentResponse {
     return amount;
   }
 
-  public void setAmount(int amount) {
+  public void setAmount(final int amount) {
     this.amount = amount;
   }
 

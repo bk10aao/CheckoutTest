@@ -14,16 +14,28 @@ public class CommonExceptionHandler {
 
   private static final Logger LOG = LoggerFactory.getLogger(CommonExceptionHandler.class);
 
+  @ExceptionHandler(BankUnavailableException.class)
+  public ResponseEntity<ErrorResponse> handleBankUnavailable(final BankUnavailableException ex) {
+    LOG.error("Bank Unavailable, unable to process payment", ex);
+    return new ResponseEntity<>(new ErrorResponse(ex.getMessage()), HttpStatus.BAD_GATEWAY);
+  }
+
   @ExceptionHandler(EventProcessingException.class)
-  public ResponseEntity<ErrorResponse> handleException(EventProcessingException ex) {
+  public ResponseEntity<ErrorResponse> handleException(final EventProcessingException ex) {
     LOG.error("Exception happened", ex);
-    return new ResponseEntity<>(new ErrorResponse("Page not found"),
-        HttpStatus.NOT_FOUND);
+    return new ResponseEntity<>(new ErrorResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
+
+  }
+
+  @ExceptionHandler(PaymentNotFoundException.class)
+  public ResponseEntity<ErrorResponse> handlePaymentNotFound(final PaymentNotFoundException ex) {
+    LOG.error("Exception happened getting payment", ex);
+    return new ResponseEntity<>(new ErrorResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
   }
 
   @ExceptionHandler(PaymentRejectedException.class)
-  public ResponseEntity<RejectedPaymentResponse> handleRejected(PaymentRejectedException ex) {
-    LOG.error("Exception happened", ex);
+  public ResponseEntity<RejectedPaymentResponse> handleRejected(final PaymentRejectedException ex) {
+    LOG.error("Exception happened processing payment", ex);
     return new ResponseEntity<>(new RejectedPaymentResponse(ex.getErrors()),
         HttpStatus.BAD_REQUEST);
   }

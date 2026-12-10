@@ -20,7 +20,7 @@ public class PostPaymentRequest implements Serializable {
     return cardNumber;
   }
 
-  public void setCardNumber(String cardNumber) {
+  public void setCardNumber(final String cardNumber) {
     this.cardNumber = cardNumber;
   }
 
@@ -28,7 +28,7 @@ public class PostPaymentRequest implements Serializable {
     return expiryMonth;
   }
 
-  public void setExpiryMonth(Integer expiryMonth) {
+  public void setExpiryMonth(final Integer expiryMonth) {
     this.expiryMonth = expiryMonth;
   }
 
@@ -36,7 +36,7 @@ public class PostPaymentRequest implements Serializable {
     return expiryYear;
   }
 
-  public void setExpiryYear(Integer expiryYear) {
+  public void setExpiryYear(final Integer expiryYear) {
     this.expiryYear = expiryYear;
   }
 
@@ -44,7 +44,7 @@ public class PostPaymentRequest implements Serializable {
     return currency;
   }
 
-  public void setCurrency(String currency) {
+  public void setCurrency(final String currency) {
     this.currency = currency;
   }
 
@@ -52,7 +52,7 @@ public class PostPaymentRequest implements Serializable {
     return amount;
   }
 
-  public void setAmount(BigDecimal amount) {
+  public void setAmount(final BigDecimal amount) {
     this.amount = amount;
   }
 
@@ -60,7 +60,7 @@ public class PostPaymentRequest implements Serializable {
     return cvv;
   }
 
-  public void setCvv(String cvv) {
+  public void setCvv(final String cvv) {
     this.cvv = cvv;
   }
 

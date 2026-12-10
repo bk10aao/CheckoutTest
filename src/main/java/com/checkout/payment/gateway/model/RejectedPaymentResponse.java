@@ -8,7 +8,7 @@ public final class RejectedPaymentResponse {
   private final PaymentStatus status;
   private final List<String> errors;
 
-  public RejectedPaymentResponse(List<String> errors) {
+  public RejectedPaymentResponse(final List<String> errors) {
     this.status = PaymentStatus.REJECTED;
     this.errors = errors;
   }

@@ -36,6 +36,11 @@ public class ValidatorTest {
   }
 
   @Test
+  public void whenConvertingCurrencyWithDecimal_10_point_0_returns_1000() {
+    assertEquals(1000, validator.convertAmount(new BigDecimal("10.0")));
+  }
+
+  @Test
   public void whenConvertingCurrencyWithNoDecimal_1000_returns_1000() {
     assertEquals(1000, validator.convertAmount(new BigDecimal("1000")));
   }
