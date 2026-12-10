@@ -2,19 +2,10 @@
 
 - **Currencies:** only GBP, USD and EUR are accepted. Matching is exact and case-sensitive, 
   lowercase is rejected.
-- **Amount:** the spec says the amount is an integer in minor units, but a decimal amount is also
-  accepted.
-  - A whole number is already in minor units: `1050` stays `1050`.
-  - A number with a decimal point is in major units and is converted, rounded half-up to
-    2 decimal places, for example:
-    - `10.5` -> `1050`
-    - `10.504` -> `1050`
-    - `10.505` -> `1051`
-    - `19.999` -> `2000`
-  - `10` and `10.0` are different amounts: `10` is 10 minor units, but `10.0` has a decimal
-    point, so it is read as major units and becomes `1000`.
-  - Amounts that are zero, negative, round to zero at two decimal places (for example `0.004`) 
-    or exceed `Integer.MAX_VALUE` are rejected.
+- **Amount:** a whole number of minor units, as in the spec. `1050.0` is read as `1050`, but a
+  fractional amount such as `10.5` is rejected.
+- **Amount:** must be greater than 0 and no more than `Integer.MAX_VALUE` (2,147,483,647) minor
+  units, as it is held as an `int`. Neither limit is in the spec.
 - **Expiry:** a card is valid until the end of its expiry month, so the current month and year
   are accepted. A year in the past, or more than 20 years ahead, is rejected.
 - **CVV:** 3-4 ASCII digits, kept as a `String` to allow for leading zeros.

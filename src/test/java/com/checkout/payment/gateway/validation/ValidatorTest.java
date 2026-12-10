@@ -36,8 +36,18 @@ public class ValidatorTest {
   }
 
   @Test
-  public void whenConvertingCurrencyWithDecimal_10_point_0_returns_1000() {
-    assertEquals(1000, validator.convertAmount(new BigDecimal("10.0")));
+  public void whenConvertingCurrencyWithDecimal_10_point_0_returns_10() {
+    assertEquals(10, validator.convertAmount(new BigDecimal("10.0")));
+  }
+
+  @Test
+  public void whenConvertingCurrencyWithDecimal_10_point_00_returns_10() {
+    assertEquals(10, validator.convertAmount(new BigDecimal("10.00")));
+  }
+
+  @Test
+  public void whenConvertingCurrencyWithDecimal_1050_point_0_returns_1050() {
+    assertEquals(1050, validator.convertAmount(new BigDecimal("1050.0")));
   }
 
   @Test
@@ -69,33 +79,15 @@ public class ValidatorTest {
   }
 
   @Test
-  public void whenConvertingCurrencyWithDecimal_zero_point_01_returns_1() {
-    assertEquals(1, validator.convertAmount(new BigDecimal("0.01")));
+  public void whenConvertingCurrencyWithDecimal_zero_point_01_throwsInvalidAmountException() {
+    assertThrows(InvalidAmountException.class, () ->
+        validator.convertAmount(new BigDecimal("0.01")));
   }
 
   @Test
-  public void whenConvertingCurrencyWithDecimal_10_point_5_returns_1050() {
-    assertEquals(1050, validator.convertAmount(new BigDecimal("10.5")));
-  }
-
-  @Test
-  public void whenConvertingCurrencyWithDecimal_10_point_00_returns_1000() {
-    assertEquals(1000, validator.convertAmount(new BigDecimal("10.00")));
-  }
-
-  @Test
-  public void whenConvertingCurrencyWithDecimal_10_point_504_returns_1050() {
-    assertEquals(1050, validator.convertAmount(new BigDecimal("10.504")));
-  }
-
-  @Test
-  public void whenConvertingCurrencyWithDecimal_10_point_505_returns_1051() {
-    assertEquals(1051, validator.convertAmount(new BigDecimal("10.505")));
-  }
-
-  @Test
-  public void whenConvertingCurrencyWithDecimal_19_point_999_returns_2000() {
-    assertEquals(2000, validator.convertAmount(new BigDecimal("19.999")));
+  public void whenConvertingCurrencyWithDecimal_10_point_5_throwsInvalidAmountException() {
+    assertThrows(InvalidAmountException.class, () ->
+        validator.convertAmount(new BigDecimal("10.5")));
   }
 
   @Test
@@ -114,11 +106,6 @@ public class ValidatorTest {
   public void whenConvertingCurrencyWithDecimal_21474836_point_48_throwsInvalidAmountException() {
     assertThrows(InvalidAmountException.class, () ->
         validator.convertAmount(new BigDecimal("21474836.48")));
-  }
-
-  @Test
-  public void whenConvertingCurrencyWithExponent_1E_plus_3_returns_1000() {
-    assertEquals(1000, validator.convertAmount(new BigDecimal("1E+3")));
   }
 
   @Test

@@ -3,7 +3,6 @@ package com.checkout.payment.gateway.validation;
 import com.checkout.payment.gateway.exception.InvalidAmountException;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Year;
 import java.time.YearMonth;
@@ -25,10 +24,12 @@ public class Validator {
 
   public int convertAmount(final BigDecimal amount) {
     Objects.requireNonNull(amount);
+    if (amount.stripTrailingZeros().scale() > 0) {
+      throw new InvalidAmountException("Amount must be a whole number");
+    }
     int minorUnits;
     try {
-      minorUnits = amount.scale() <= 0 ? amount.intValueExact()
-          : amount.setScale(2, RoundingMode.HALF_UP).movePointRight(2).intValueExact();
+      minorUnits = amount.intValueExact();
     } catch (ArithmeticException e) {
       throw new InvalidAmountException("Amount is too large");
     }

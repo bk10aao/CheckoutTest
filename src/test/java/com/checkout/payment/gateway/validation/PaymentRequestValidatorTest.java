@@ -198,7 +198,7 @@ public class PaymentRequestValidatorTest {
     postPaymentRequest.setExpiryMonth(6);
     postPaymentRequest.setExpiryYear(2030);
     postPaymentRequest.setCurrency("GBP");
-    postPaymentRequest.setAmount(new BigDecimal("10.50"));
+    postPaymentRequest.setAmount(new BigDecimal("1050"));
     postPaymentRequest.setCvv("123");
     return postPaymentRequest;
   }
