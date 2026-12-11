@@ -53,7 +53,7 @@ public class BankPaymentRequest {
 
   private String obfuscateCardNumber() {
     if (cardNumber == null || cardNumber.length() < 4) {
-      return "Invalid card number";
+      return "INVALID CARD NUMBER";
     }
     return cardNumber.substring(cardNumber.length() - 4);
   }
