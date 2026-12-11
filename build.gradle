@@ -32,4 +32,11 @@ jacocoTestReport {
   reports {
     html.required = true
   }
+  afterEvaluate {
+    classDirectories.setFrom(files(classDirectories.files.collect {
+      fileTree(dir: it, exclude: [
+          'com/checkout/payment/gateway/PaymentGatewayApplication.class'
+      ])
+    }))
+  }
 }
