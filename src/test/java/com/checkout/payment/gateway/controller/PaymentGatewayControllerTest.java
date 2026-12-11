@@ -14,9 +14,9 @@ import com.checkout.payment.gateway.exception.BankUnavailableException;
 import com.checkout.payment.gateway.model.BankPaymentResponse;
 import com.checkout.payment.gateway.model.PostPaymentResponse;
 import com.checkout.payment.gateway.repository.PaymentsRepository;
+import com.jayway.jsonpath.JsonPath;q
 import java.time.Year;
 import java.util.UUID;
-import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -210,7 +210,7 @@ class PaymentGatewayControllerTest {
   public void givenWrongFieldType_returns400_andBankIsNeverCalled() throws Exception {
     mvc.perform(MockMvcRequestBuilders.post("/payment")
             .contentType(MediaType.APPLICATION_JSON)
-            .content(invalidFieldTypeJson()))
+            .content(invalidFieldTypeJson_expiry_month()))
         .andExpect(status().isBadRequest());
     verifyNoInteractions(bankClient);
   }
@@ -219,6 +219,7 @@ class PaymentGatewayControllerTest {
   public void givenNonUuidPaymentId_returns400_andBankIsNeverCalled() throws Exception {
     mvc.perform(MockMvcRequestBuilders.get("/payment/not-a-uuid"))
         .andExpect(status().isBadRequest());
+    verifyNoInteractions(bankClient);
   }
 
   private static String validJson() {
@@ -245,10 +246,10 @@ class PaymentGatewayControllerTest {
       """.formatted(year);
   }
 
-  private static String invalidFieldTypeJson() {
+  private static String invalidFieldTypeJson_expiry_month() {
     int year = Year.now().getValue() + 1;
     return """
-      {"card_number": "2222405343242345", "expiry_month": abc, "expiry_year": %d,
+      {"card_number": "2222405343242345", "expiry_month": "abc", "expiry_year": %d,
        "currency": "GBP", "amount": 1050.0, "cvv": "123"}
       """.formatted(year);
   }
