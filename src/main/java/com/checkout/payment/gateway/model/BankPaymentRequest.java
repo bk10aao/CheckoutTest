@@ -47,7 +47,7 @@ public class BankPaymentRequest {
         "amount=" + amount +
         ", currency='" + currency + '\'' +
         ", expiryDate='" + expiryDate + '\'' +
-        ", cardNumber=" + obfuscateCardNumber() +
+        ", cardNumberLastFour=" + obfuscateCardNumber() +
         '}';
   }
 

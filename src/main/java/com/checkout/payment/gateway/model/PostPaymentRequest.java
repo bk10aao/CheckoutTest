@@ -72,7 +72,7 @@ public class PostPaymentRequest implements Serializable {
   @Override
   public String toString() {
     return "PostPaymentRequest{" +
-        "cardNumber=" + obfuscatedCardNumber() +
+        "cardNumberLastFour=" + obfuscatedCardNumber() +
         ", expiryMonth=" + expiryMonth +
         ", expiryYear=" + expiryYear +
         ", currency='" + currency + '\'' +
@@ -84,7 +84,6 @@ public class PostPaymentRequest implements Serializable {
     if (cardNumber == null || cardNumber.length() < 14) {
       return "INVALID CARD NUMBER";
     }
-    return "*".repeat(cardNumber.length() - 4) +
-        cardNumber.substring(cardNumber.length() - 4);
+    return cardNumber.substring(cardNumber.length() - 4);
   }
 }
