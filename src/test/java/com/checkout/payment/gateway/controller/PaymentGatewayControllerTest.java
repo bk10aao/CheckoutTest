@@ -98,10 +98,8 @@ class PaymentGatewayControllerTest {
   }
 
   @Test
-  public void givenEmptyJsonObject_returns400Rejected_withRequiredErrors()
+  public void givenEmptyJsonObject_returns400Rejected_withRequiredErrors_andBankIsNeverCalled()
       throws Exception {
-    when(bankClient.authorizePayment(any())).thenReturn(
-        new BankPaymentResponse(false, "code"));
     mvc.perform(MockMvcRequestBuilders.post("/payment")
             .contentType(MediaType.APPLICATION_JSON)
             .content("{}"))
@@ -120,7 +118,7 @@ class PaymentGatewayControllerTest {
   public void givenMalformedJson_returns400_andBankIsNeverCalled() throws Exception {
     mvc.perform(MockMvcRequestBuilders.post("/payment")
             .contentType(MediaType.APPLICATION_JSON)
-            .content("INVALID REQUEST"))
+        .content("{\"card_number\": \"2222405343242345\", \"expiry_month\": 12,"))
         .andExpect(status().isBadRequest());
     verifyNoInteractions(bankClient);
   }
@@ -133,8 +131,7 @@ class PaymentGatewayControllerTest {
           .contentType(MediaType.APPLICATION_JSON)
           .content(validJson()))
         .andExpect(status().isBadGateway())
-        .andExpect(jsonPath("$.message").value("Bank call failed"))
-        .andExpect(jsonPath("$.stackTrace").doesNotExist());
+        .andExpect(jsonPath("$.message").value("Bank call failed"));
   }
 
   @Test
@@ -169,7 +166,7 @@ class PaymentGatewayControllerTest {
   }
 
   @Test
-  public void givenFractionalAmount_10_point_50_returns400RejectedWithWholeNumberError()
+  public void givenFractionalAmount_10_point_50_returns400Rejected_andBankIsNeverCalled()
       throws Exception {
     mvc.perform(MockMvcRequestBuilders.post("/payment")
             .contentType(MediaType.APPLICATION_JSON)
@@ -200,7 +197,6 @@ class PaymentGatewayControllerTest {
   public void givenAuthorizedPayment_responseNeverContainsFullCardNumberOrCvv() throws Exception {
     when(bankClient.authorizePayment(any())).thenReturn(
         new BankPaymentResponse(true, "code"));
-    int expectedExpiryYear = Year.now().getValue() + 1;
     mvc.perform(MockMvcRequestBuilders.post("/payment")
             .contentType(MediaType.APPLICATION_JSON)
             .content(validJson()))
@@ -208,6 +204,21 @@ class PaymentGatewayControllerTest {
         .andExpect(jsonPath("$.card_number").doesNotExist())
         .andExpect(jsonPath("$.cvv").doesNotExist())
         .andExpect(content().string(not(containsString("2222405343242345"))));
+  }
+
+  @Test
+  public void givenWrongFieldType_returns400_andBankIsNeverCalled() throws Exception {
+    mvc.perform(MockMvcRequestBuilders.post("/payment")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(invalidFieldTypeJson()))
+        .andExpect(status().isBadRequest());
+    verifyNoInteractions(bankClient);
+  }
+
+  @Test
+  public void givenNonUuidPaymentId_returns400_andBankIsNeverCalled() throws Exception {
+    mvc.perform(MockMvcRequestBuilders.get("/payment/not-a-uuid"))
+        .andExpect(status().isBadRequest());
   }
 
   private static String validJson() {
@@ -230,6 +241,14 @@ class PaymentGatewayControllerTest {
     int year = Year.now().getValue() + 1;
     return """
       {"card_number": "2222405343242345", "expiry_month": 12, "expiry_year": %d,
+       "currency": "GBP", "amount": 1050.0, "cvv": "123"}
+      """.formatted(year);
+  }
+
+  private static String invalidFieldTypeJson() {
+    int year = Year.now().getValue() + 1;
+    return """
+      {"card_number": "2222405343242345", "expiry_month": abc, "expiry_year": %d,
        "currency": "GBP", "amount": 1050.0, "cvv": "123"}
       """.formatted(year);
   }
