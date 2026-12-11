@@ -273,11 +273,10 @@ writing it shows about 97% of instructions and 96% of branches covered.
 
 ## What I would add next
 
-- **Luhn check on the card number.** The spec only asks for 14-19 numeric characters, so I
-  did not add it. The bank simulator also accepts numbers that fail Luhn, so adding it now
+- **Luhn check on the card number.** The spec only asks for 14-19 numeric characters, so was not 
+  added. The bank simulator also accepts numbers that fail Luhn, so adding it now
   could reject cards the simulator would accept. A real gateway would add it, so a mistyped
-  number is rejected before the bank is called. It would be one extra rule in
-  `Validator.isValidCardNumber`, with the same `card_number` error.
+  number is rejected before the bank is called.
 
   <details>
   <summary>Sketch of the check</summary>
@@ -302,13 +301,9 @@ writing it shows about 97% of instructions and 96% of branches covered.
   ```
   </details>
 
-- **One error shape.** Handle `HttpMessageNotReadableException` so malformed JSON and wrong
-  field types also return the Rejected body, and return the same for an id that is not a UUID.
-- **Idempotency key** on `POST /payment`, so a retried request cannot take payment twice.
 - **Persistent storage** instead of the in-memory map.
-- **Retry and circuit breaker** around the bank call.
-- **Quieter logging** for expected cases such as a 404 or a Rejected payment (warn, without a
-  stack trace), and a correlation id on each request.
+- **Encryption (HTTPS/TLS)** between the merchant, gateway and payment provider to ensure card 
+  details are kept secure through the entire payment process.
 
 ---
 
