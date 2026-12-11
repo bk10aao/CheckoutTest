@@ -14,7 +14,7 @@ import com.checkout.payment.gateway.exception.BankUnavailableException;
 import com.checkout.payment.gateway.model.BankPaymentResponse;
 import com.checkout.payment.gateway.model.PostPaymentResponse;
 import com.checkout.payment.gateway.repository.PaymentsRepository;
-import com.jayway.jsonpath.JsonPath;q
+import com.jayway.jsonpath.JsonPath;
 import java.time.Year;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
