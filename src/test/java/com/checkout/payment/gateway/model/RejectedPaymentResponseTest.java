@@ -1,17 +1,16 @@
 package com.checkout.payment.gateway.model;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 class RejectedPaymentResponseTest {
 
   @Test
   public void givenRejectedPaymentResponse_toString_includesStatusAndErrors() {
-    RejectedPaymentResponse rejectedPaymentResponse = new RejectedPaymentResponse(List.of("error 1", "error 2"));
-    String rejectedPaymentResponseString = rejectedPaymentResponse.toString();
+    RejectedPaymentResponse response = new RejectedPaymentResponse(List.of("error 1", "error 2"));
+    String rejectedPaymentResponseString = response.toString();
     assertTrue(rejectedPaymentResponseString.contains("REJECTED"));
     assertTrue(rejectedPaymentResponseString.contains("error 1"));
     assertTrue(rejectedPaymentResponseString.contains("error 2"));

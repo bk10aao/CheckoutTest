@@ -1,14 +1,12 @@
 package com.checkout.payment.gateway.validation;
 
 import com.checkout.payment.gateway.exception.InvalidAmountException;
-
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Year;
 import java.time.YearMonth;
 import java.util.Objects;
 import java.util.Set;
-
 import org.springframework.stereotype.Component;
 
 @Component

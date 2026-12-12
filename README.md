@@ -89,7 +89,7 @@ A card number ending in 0 makes the bank simulator return a 503, so the gateway 
 }
 ```
 
-The response is (`502`) and nothing is stored:
+The response is `502` and nothing is stored:
 
 ```json
 {
@@ -273,7 +273,7 @@ writing it shows about 97% of instructions and 96% of branches covered.
 
 ## What I would add next
 
-- **Luhn check on the card number.** The spec only asks for 14-19 numeric characters, so was not 
+- **Luhn check on the card number.** The spec only asks for 14-19 numeric characters, so it was not 
   added. The bank simulator also accepts numbers that fail Luhn, so adding it now
   could reject cards the simulator would accept. A real gateway would add it, so a mistyped
   number is rejected before the bank is called.
@@ -302,7 +302,7 @@ writing it shows about 97% of instructions and 96% of branches covered.
   </details>
 
 - **Persistent storage** instead of the in-memory map.
-- **Encryption (HTTPS/TLS)** between the merchant, gateway and payment provider to ensure card 
+- **Encryption (HTTPS/TLS)** between the merchant, gateway and payment provider to ensure card
   details are kept secure through the entire payment process.
 
 ---
