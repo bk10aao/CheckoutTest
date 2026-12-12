@@ -185,7 +185,7 @@ A Rejected response lists every problem found, for example:
   failed. Nothing is stored, as there is no outcome to record. The client only sees a fixed
   message, never the bank's response or the exception details. The bank call has 10 second
   connect and read timeouts.
-- **Two error shapes:** Rejected has `status` and `errors`, and every other error has a
+- **Two error states:** Rejected has `status` and `errors`, and every other error has a
   `message`.
 - **Storage is in memory** (`ConcurrentHashMap`), so payments are lost on restart. Only the
   response is stored, which holds the last four digits. The full card number and the CVV are
