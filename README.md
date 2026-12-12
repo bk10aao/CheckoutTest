@@ -304,7 +304,28 @@ writing it shows 100% of instructions and 100% of branches covered.
 - **Persistent storage** instead of the in-memory map.
 - **Encryption (HTTPS/TLS)** between the merchant, gateway and payment provider to ensure card
   details are kept secure through the entire payment process.
-
+- **List payments** `GET /payment` to return all stored payments within the system, with the same
+  body as `GET /payment/{id}`. This would ideally include the ability to page the results to improve
+  user readability and interpretation. This would involve changes to:
+  - `PaymentsRepository.java`:
+    ```java
+    public List<PostPaymentResponse> getAll() {
+      return List.copyOf(payments.values());
+    }
+    ```
+  - `PaymentGatewayService.java`:
+    ```java
+    public List<PostPaymentResponse> getAllPayments() {
+      return paymentsRepository.getAll();
+    }
+    ```
+  - `PaymentGatewayController.java`:
+    ```java
+    @GetMapping("/payment")
+    public ResponseEntity<List<PostPaymentResponse>> getAllPayments() {
+      return new ResponseEntity<>(paymentGatewayService.getAllPayments(), HttpStatus.OK);
+    }
+    ```
 ---
 
 # Instructions for candidates
