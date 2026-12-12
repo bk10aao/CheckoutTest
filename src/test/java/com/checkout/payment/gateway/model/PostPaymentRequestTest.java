@@ -19,7 +19,14 @@ public class PostPaymentRequestTest {
   }
 
   @Test
-  public void givenNoCardNumber_toString_showsPlaceholder() {
+  public void givenNoCardNumber_toString_returnsInvalidCardNumber() {
     assertTrue(new PostPaymentRequest().toString().contains("INVALID CARD NUMBER"));
+  }
+
+  @Test
+  public void givenCardNumber_lessThanFourCharacters_toString_returnsInvalidCardNumber() {
+    PostPaymentRequest request = new PostPaymentRequest();
+    request.setCardNumber("123");
+    assertTrue(request.toString().contains("INVALID CARD NUMBER"));
   }
 }

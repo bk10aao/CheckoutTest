@@ -24,4 +24,22 @@ public class BankPaymentRequestTest {
     assertTrue(requestString.contains("42"));
     assertFalse(requestString.contains("123"));
   }
+
+  @Test
+  public void givenNoCardNumber_toString_returnsInvalidCardNumber() {
+    assertTrue(new BankPaymentRequest(null,
+        "10/2030",
+        "GBP",
+        42,
+        "123").toString().contains("INVALID CARD NUMBER"));
+  }
+
+  @Test
+  public void givenCardNumber_lessThanFourCharacters_toString_returnsInvalidCardNumber() {
+    assertTrue(new BankPaymentRequest("123",
+        "10/2030",
+        "GBP",
+        42,
+        "123").toString().contains("INVALID CARD NUMBER"));
+  }
 }
