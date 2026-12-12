@@ -64,8 +64,8 @@ public class PaymentRequestValidator {
 
   private void validateExpiry(final Integer expiryMonth, final Integer expiryYear,
       final List<String> errors) {
-    final boolean monthValid = expiryMonth != null && validator.validExpiryMonth(expiryMonth);
-    final boolean yearValid = expiryYear != null && validator.validExpiryYear(expiryYear);
+    boolean monthValid = expiryMonth != null && validator.validExpiryMonth(expiryMonth);
+    boolean yearValid = expiryYear != null && validator.validExpiryYear(expiryYear);
     if (expiryMonth == null) {
       errors.add("expiry_month: required");
     } else if (!monthValid) {

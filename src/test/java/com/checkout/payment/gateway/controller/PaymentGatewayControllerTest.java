@@ -3,7 +3,9 @@ package com.checkout.payment.gateway.controller;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -11,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.checkout.payment.gateway.client.BankClient;
 import com.checkout.payment.gateway.enums.PaymentStatus;
 import com.checkout.payment.gateway.exception.BankUnavailableException;
+import com.checkout.payment.gateway.model.BankPaymentRequest;
 import com.checkout.payment.gateway.model.BankPaymentResponse;
 import com.checkout.payment.gateway.model.PostPaymentResponse;
 import com.checkout.payment.gateway.repository.PaymentsRepository;
@@ -18,6 +21,7 @@ import com.jayway.jsonpath.JsonPath;
 import java.time.Year;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -95,6 +99,13 @@ class PaymentGatewayControllerTest {
         .andExpect(jsonPath("$.expiryMonth").value(12))
         .andExpect(jsonPath("$.expiryYear").value(expectedExpiryYear))
         .andExpect(jsonPath("$.currency").value("GBP"));
+    ArgumentCaptor<BankPaymentRequest> sent = ArgumentCaptor.forClass(BankPaymentRequest.class);
+    verify(bankClient).authorizePayment(sent.capture());
+    assertEquals("2222405343242345", sent.getValue().getCardNumber());
+    assertEquals("12/" + expectedExpiryYear, sent.getValue().getExpiryDate());
+    assertEquals("GBP", sent.getValue().getCurrency());
+    assertEquals(1050, sent.getValue().getAmount());
+    assertEquals("123", sent.getValue().getCvv());
   }
 
   @Test

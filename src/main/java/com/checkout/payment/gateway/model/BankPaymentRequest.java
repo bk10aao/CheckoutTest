@@ -9,8 +9,8 @@ public class BankPaymentRequest {
   @JsonProperty("expiry_date")
   private final String expiryDate;
   private final String currency;
-  private final int amount;
   private final String cvv;
+  private final int amount;
 
   public BankPaymentRequest(final String cardNumber, final String expiryDate, final String currency,
                             final int amount, final String cvv) {

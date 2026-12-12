@@ -22,13 +22,13 @@ public class CommonExceptionHandler {
 
   @ExceptionHandler(PaymentNotFoundException.class)
   public ResponseEntity<ErrorResponse> handlePaymentNotFound(final PaymentNotFoundException ex) {
-    LOG.error("Exception happened getting payment", ex);
+    LOG.warn("Exception happened getting payment", ex);
     return new ResponseEntity<>(new ErrorResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
   }
 
   @ExceptionHandler(PaymentRejectedException.class)
   public ResponseEntity<RejectedPaymentResponse> handleRejected(final PaymentRejectedException ex) {
-    LOG.error("Exception happened validating payment", ex);
+    LOG.warn("Exception happened validating payment", ex);
     return new ResponseEntity<>(new RejectedPaymentResponse(ex.getErrors()),
         HttpStatus.BAD_REQUEST);
   }

@@ -11,6 +11,7 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestTemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
@@ -37,6 +38,7 @@ public class BankClientTest {
         () -> bankClient.authorizePayment(new BankPaymentRequest("2222405343248877",
             "12/2030", "GBP", 1050, "123")));
     assertEquals("Bank call failed", bankUnavailableException.getMessage());
+    assertNotNull(bankUnavailableException.getCause());
   }
 
   @Test
