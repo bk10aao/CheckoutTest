@@ -129,7 +129,7 @@ class PaymentGatewayControllerTest {
   public void givenMalformedJson_returns400_andBankIsNeverCalled() throws Exception {
     mvc.perform(MockMvcRequestBuilders.post("/payment")
             .contentType(MediaType.APPLICATION_JSON)
-        .content("{\"card_number\": \"2222405343242345\", \"expiry_month\": 12,"))
+            .content("{\"card_number\": \"2222405343242345\", \"expiry_month\": 12,"))
         .andExpect(status().isBadRequest());
     verifyNoInteractions(bankClient);
   }
@@ -139,8 +139,8 @@ class PaymentGatewayControllerTest {
     when(bankClient.authorizePayment(any()))
         .thenThrow(new BankUnavailableException("Bank call failed"));
     mvc.perform(MockMvcRequestBuilders.post("/payment")
-          .contentType(MediaType.APPLICATION_JSON)
-          .content(validJson()))
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(validJson()))
         .andExpect(status().isBadGateway())
         .andExpect(jsonPath("$.message").value("Bank call failed"));
   }
@@ -261,7 +261,7 @@ class PaymentGatewayControllerTest {
     int year = Year.now().getValue() + 1;
     return """
       {"card_number": "2222405343242345", "expiry_month": "abc", "expiry_year": %d,
-       "currency": "GBP", "amount": 1050.0, "cvv": "123"}
+       "currency": "GBP", "amount": 1050, "cvv": "123"}
       """.formatted(year);
   }
 }
