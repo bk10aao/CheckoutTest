@@ -278,9 +278,6 @@ writing it shows 100% of instructions and 100% of branches covered.
   could reject cards the simulator would accept. A real gateway would add it, so a mistyped
   number is rejected before the bank is called.
 
-  <details>
-  <summary>Sketch of the check</summary>
-
   ```java
   private boolean isValidLuhn(final String cardNumber) {
     int sum = 0;
@@ -299,7 +296,6 @@ writing it shows 100% of instructions and 100% of branches covered.
     return sum % 10 == 0;
   }
   ```
-  </details>
 
 - **Persistent storage** instead of the in-memory map.
 - **Encryption (HTTPS/TLS)** between the merchant, gateway and payment provider to ensure card
