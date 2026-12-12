@@ -259,7 +259,7 @@ A Rejected response lists every problem found, for example:
 Run `./gradlew clean test`. The bank simulator is not needed, because the tests mock the bank.
 
 The JaCoCo report is written to `build/reports/jacoco/test/html/index.html`. At the time of
-writing it shows about 97% of instructions and 96% of branches covered.
+writing it shows about 100% of instructions and 100% of branches covered.
 
 - `ValidatorTest` and `PaymentRequestValidatorTest` cover every rule and its boundaries. They
   use a fixed `Clock`, so the expiry tests do not depend on today's date.
